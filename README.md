@@ -1,69 +1,49 @@
-# 🌊 OceanNC to CSV Converter
+# BlueData • OceanNC Studio by Tysera
 
-> Ferramenta interativa desenhada para estudantes de **Oceanografia Física e Biologia Marinha** para converter ficheiros NetCDF (`.nc`) em tabelas CSV prontas para Excel, R ou QGIS, com um assistente inteligente de dimensões (4D/3D).
+Free, multi-language (**EN / PT / ES / FR**) oceanographic workbench built for **Marine Biologists, Aquaculture Operators, Fisheries Analysts, and Coastal Researchers**.
 
----
-
-## 🎯 Porquê esta ferramenta?
-
-Os dados oceanográficos (Copernicus Marine, NOAA, modelos ROMS/NEMO, satélites) vêm em formato **NetCDF multidimensional** (Tempo, Profundidade, Latitude, Longitude).
-
-Para alunos de Biologia Marinha que necessitam de trabalhar em Excel ou R, surgem dois grandes problemas:
-1. **O limite do Microsoft Excel**: O Excel suporta no máximo **1.048.576 linhas**. Uma grelha 4D completa pode facilmente atingir dezenas de milhões de pontos.
-2. **Máscara de Terra**: Grelhas de modelos cobrem tanto o mar como a terra. Em terra, os valores são nulos (`NaN` ou `-9999`). Exportar estes pontos cria ficheiros enormes e corrompe cálculos estatísticos simples.
-
-### O que o Assistente Inteligente faz:
-* 🔍 **Analisa as dimensões automaticamente**: Identifica se o ficheiro é 2D, 3D ou 4D.
-* ⚠️ **Alerta de tamanho em tempo real**: Calcula os pontos teóricos e avisa se o ficheiro cabe no Excel.
-* 🌊 **Fatia de Profundidade intuitiva**: Permite escolher apenas a **Superfície (0 m)** com um clique ou selecionar um nível específico.
-* ⏱️ **Filtro Temporal**: Permite extrair todos os passos ou isolar uma data de amostragem.
-* 📍 **Recorte Geográfico (Bounding Box)**: Permite focar na área de estudo (ex: Costa de Portugal ou Ria Formosa).
-* 🧹 **Limpeza Automática**: Exclui pontos em terra para tornar o CSV leve.
-* 🇵🇹 **Compatibilidade com Excel PT**: Permite escolher separador de ponto e vírgula (`;`) e vírgula decimal (`,`) para abrir diretamente no Excel em português com 2 cliques.
+Turn complex 3D/4D **NetCDF (`.nc`, `.nc4`)** grids (Copernicus Marine, NOAA, ERA5, ROMS, NEMO) into analysis-ready **CSV**, **multi-tab Excel (`.xlsx`)**, and **QGIS GeoPackage (`.gpkg`) / GeoJSON** outputs, run **4D Field Sample Match-ups** on telemetry and aquaculture logs, and convert nautical coordinates directly on an interactive **global bathymetric map with depth isolines**.
 
 ---
 
-## 🚀 Como Colocar Online Gratuitamente (GitHub + Streamlit Cloud)
+## Key Capabilities
 
-Para partilhar um link direto com os alunos sem que eles precisem de instalar nada:
-
-### Passo 1: Criar o Repositório no GitHub
-1. Crie um novo repositório no seu GitHub (ex: `ocean-nc2csv`).
-2. Envie os ficheiros desta pasta para o repositório:
-   ```bash
-   git init
-   git add .
-   git commit -m "Versão inicial da app OceanNC to CSV"
-   git branch -M main
-   git remote add origin https://github.com/SEU_UTILIZADOR/ocean-nc2csv.git
-   git push -u origin main
-   ```
-
-### Passo 2: Publicar no Streamlit Community Cloud (Grátis)
-1. Aceda a [share.streamlit.io](https://share.streamlit.io) e faça login com o GitHub.
-2. Clique em **"New app"**.
-3. Selecione o repositório `ocean-nc2csv`, ramo `main` e ficheiro principal `app.py`.
-4. Clique em **"Deploy"**!
-5. Em menos de 2 minutos terá um link público (ex: `https://ocean-nc2csv.streamlit.app`) para partilhar com os alunos.
+1. **NetCDF → Excel & GIS Studio**
+   - **iPadOS / Safari Compatible**: No rigid browser upload extension blocks.
+   - **Lazy Subsetting & Memory Guardrails**: Slices depth, time, and bounding boxes in `xarray` before materializing DataFrames; bounded concurrency semaphore + 150 MB free-tier cap.
+   - **Derived Oceanographic Physics**: Automatically detects horizontal vector pairs (`uo/vo`, `u10/v10`, etc.) to compute **Speed (`m/s` & `knots`)** and **Compass Bearing (`0–360°`)**, plus **Thermocline Depth (`max |dT/dz|`)** and **Stratification Index (`ΔT`)**.
+   - **Multi-Format Exports**: UTF-8 BOM CSV (custom comma/semicolon & decimal), formatted 3-sheet `.xlsx` (with `Summary_Stats` and `Provenance_Citation`), and pure-Python OGC **GeoPackage (`.gpkg`)** / GeoJSON for QGIS & ArcGIS.
+2. **4D Field Sample Match-up**
+   - Upload field logs (`.csv` or `.xlsx` up to 2,000 rows: acoustic telemetry, cetacean sightings, fishing hauls, aquaculture cages) and match them in 4D (`time`, `depth`, `lat`, `lon`).
+   - **Coastal Wet-Cell Recovery**: Automatically rescues nearshore/estuarine stations masked by coarse ocean model land boundaries and flags `grid_offset_km`.
+3. **Bathymetric Map & Coordinate Converter**
+   - Interactive Folium map (ESRI / GEBCO / NOAA Ocean Base + Depth Isolines) positioned above real-time **Cardinal (`N S E W`)**, **Decimal Degrees (`DD`)**, **Nautical GPS (`DMM`)**, and **Nautical Charts (`DMS`)** cards.
+4. **4 Languages & Sponsor-Ready Architecture**
+   - Switchable in UI or via URL query params: `?lang=en|pt|es|fr` and `?partner=demo_ctd|demo_telemetry|founding_slot`.
 
 ---
 
-## 💻 Como Executar Localmente no Computador
-
-Se quiser testar ou correr a aplicação no seu computador:
+## Local Development
 
 ```bash
-# 1. Entrar na pasta do projeto
-cd ocean-nc2csv
-
-# 2. Ativar o ambiente virtual (se criado) ou instalar dependências
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-
-# 3. Gerar ficheiro de exemplo (opcional)
-python generate_sample_nc.py
-
-# 4. Iniciar a aplicação no browser
 streamlit run app.py
 ```
 
-A app abrirá automaticamente no browser no endereço `http://localhost:8501`.
+## Low-Cost Production Deployment (Docker / Hugging Face Spaces / Hetzner / Mac Mini)
+
+```bash
+docker build -t bluedata-studio .
+docker run -p 7860:7860 bluedata-studio
+```
+
+Optional environment variables:
+- `CF_ANALYTICS_TOKEN`: Cloudflare Web Analytics token (cookieless traffic reporting for sponsor Media Kits).
+- `LEADS_WEBHOOK_URL`: Optional HTTP endpoint (e.g., Cloudflare Worker / Telegram webhook) to forward opt-in lead registrations.
+
+---
+
+**Powered by [Tysera — Environmental Business Intelligence](https://tysera.com)**
+For coastal downscaling (<500 m MOHID/SOMA), sensor QA/QC, GEV extreme-value forensic reports, or OEM GUI/API integration, visit [tysera.com](https://tysera.com/en/).

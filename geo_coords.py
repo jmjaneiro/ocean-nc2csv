@@ -1,13 +1,13 @@
 """
-Módulo de Conversão de Coordenadas Geográficas para Oceanografia Física e Biologia Marinha.
+Geographic coordinate conversion module for Marine Biology, Aquaculture,
+Fisheries & Operational Oceanography.
 """
 
-import math
 import re
 
 
 def dd_to_dms(val: float, is_lat: bool = True):
-    """Converte Graus Decimais (DD) para Graus, Minutos e Segundos (DMS)."""
+    """Convert Decimal Degrees (DD) to Degrees, Minutes, Seconds (DMS)."""
     hemi = ("N" if val >= 0 else "S") if is_lat else ("E" if val >= 0 else "W")
     abs_v = abs(val)
     d = int(abs_v)
@@ -25,7 +25,7 @@ def dd_to_dms(val: float, is_lat: bool = True):
 
 
 def dd_to_dmm(val: float, is_lat: bool = True):
-    """Converte Graus Decimais (DD) para Graus e Minutos Decimais (DMM - GPS Náutico)."""
+    """Convert Decimal Degrees (DD) to Degrees & Decimal Minutes (DMM - Nautical GPS)."""
     hemi = ("N" if val >= 0 else "S") if is_lat else ("E" if val >= 0 else "W")
     abs_v = abs(val)
     d = int(abs_v)
@@ -38,29 +38,28 @@ def dd_to_dmm(val: float, is_lat: bool = True):
 
 
 def dd_to_cardinal(val: float, is_lat: bool = True, decimals: int = 6):
-    """Devolve a representação cardinal com componentes N S E W (ex: 37.015000° N ou 7.935000° W)."""
+    """Return cardinal coordinate notation with N S E W (e.g. 37.015000° N, 7.935000° W)."""
     hemi = ("N" if val >= 0 else "S") if is_lat else ("E" if val >= 0 else "W")
     return f"{abs(val):.{decimals}f}° {hemi}"
 
 
 def dms_to_dd(d: int, m: int, s: float, hemi: str) -> float:
-    """Converte DMS para Graus Decimais (DD com sinal)."""
+    """Convert DMS to signed Decimal Degrees (DD)."""
     dd = float(d) + float(m) / 60.0 + float(s) / 3600.0
     return -dd if hemi.upper() in ["S", "W"] else dd
 
 
 def dmm_to_dd(d: int, m: float, hemi: str) -> float:
-    """Converte DMM para Graus Decimais (DD com sinal)."""
+    """Convert DMM to signed Decimal Degrees (DD)."""
     dd = float(d) + float(m) / 60.0
     return -dd if hemi.upper() in ["S", "W"] else dd
 
 
 def parse_coordinate_string(text: str):
     """
-    Parser inteligente e flexível de coordenadas de texto.
-    Suporta:
+    Flexible coordinate string parser supporting:
     - '37.015, -7.935'
-    - '37.015 N, 7.935 W' ou '37.015N 7.935W'
+    - '37.015 N, 7.935 W' or '37.015N 7.935W'
     - '37° 00' 54" N, 7° 56' 06" W'
     - '37 00.900 N, 7 56.100 W'
     """
@@ -69,7 +68,6 @@ def parse_coordinate_string(text: str):
 
     cleaned = text.strip().replace(";", ",").replace("\t", " ")
 
-    # 1. Padrão DMS: 37° 00' 54" N, 7° 56' 06" W
     m_dms = re.search(
         r"(\d+)\s*°?\s*(\d+)\s*[\'′]?\s*(\d+(?:\.\d+)?)\s*[\"″]?\s*([NSns])"
         r"[\s,;]*"
@@ -91,7 +89,6 @@ def parse_coordinate_string(text: str):
         )
         return lat, lon
 
-    # 2. Padrão DMM (GPS): 37° 00.900' N, 7° 56.100' W
     m_dmm = re.search(
         r"(\d+)\s*°?\s*(\d+(?:\.\d+)?)\s*[\'′]?\s*([NSns])"
         r"[\s,;]*"
@@ -107,7 +104,6 @@ def parse_coordinate_string(text: str):
         )
         return lat, lon
 
-    # 3. Padrão DD com cardinais: 37.015 N, 7.935 W
     m_dd_card = re.search(
         r"(\d+(?:\.\d+)?)\s*°?\s*([NSns])[\s,;]*(\d+(?:\.\d+)?)\s*°?\s*([EWew])",
         cleaned,
@@ -121,7 +117,6 @@ def parse_coordinate_string(text: str):
         )
         return lat, lon
 
-    # 4. Padrão numérico simples: 37.015, -7.935
     m_num = re.search(
         r"([+-]?\d+(?:\.\d+)?)\s*[\s,;]\s*([+-]?\d+(?:\.\d+)?)", cleaned
     )
@@ -135,12 +130,14 @@ def parse_coordinate_string(text: str):
 
 
 PRESET_LOCATIONS = {
-    "Personalizado": None,
-    "⚓ Ria Formosa (Estação Costeira / Faro)": (36.9850, -7.9250),
-    "🌊 Costa do Algarve (Plataforma Continental Sul)": (36.8500, -8.1500),
-    "🏄 Canhão da Nazaré (Bóia Oceanográfica)": (39.5500, -9.2000),
-    "🐋 Banco de Gorringe (Monte Submarino de Gettysburg)": (36.5000, -11.5500),
-    "🏝️ Canal Faial-Pico (Açores - Observatório Pelágico)": (38.5200, -28.5800),
-    "🐬 Cabo Girão (Madeira - Estação Pelágica Sul)": (32.6200, -17.0100),
-    "🚢 Foz do Tejo / Estuário de Lisboa": (38.6800, -9.3200),
+    "Custom / Map Click": None,
+    "🇵🇹 Ria Formosa Lagoon (Algarve Aquaculture Hub)": (36.9850, -7.9250),
+    "🇵🇹 Algarve South Shelf (Offshore Cages)": (36.8500, -8.1500),
+    "🇵🇹 Nazaré Submarine Canyon (Buoy)": (39.5500, -9.2000),
+    "🇵🇹 Faial–Pico Channel (Azores Pelagic)": (38.5200, -28.5800),
+    "🇪🇸 Ría de Arousa (Galicia Mussel Rafts)": (42.5400, -8.9300),
+    "🇪🇸 Strait of Gibraltar / Alboran Sea": (36.0200, -5.2500),
+    "🇫🇷 Rade de Brest (Brittany Marine Hub)": (48.3500, -4.4800),
+    "🇫🇷 Golfe du Lion (Mediterranean Shelf)": (43.1500, 3.4500),
+    "🇳🇴 Hardangerfjord (Salmon Aquaculture)": (60.1500, 6.0200),
 }

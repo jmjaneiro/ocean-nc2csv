@@ -1,0 +1,105 @@
+{
+  "default_partner": "founding_slot",
+  "partners": {
+    "founding_slot": {
+      "slug": "founding_slot",
+      "name": "Founding Technology Partner",
+      "category": "Sensors • Telemetry • Aquaculture Tech",
+      "tagline": {
+        "en": "Founding Partner Slot Open (€250/mo pilot) — Reach marine biologists, aquaculture engineers & fisheries analysts.",
+        "pt": "Espaço Founding Partner Aberto (piloto 250 €/mês) — Alcance biólogos marinhos, aquacultura e pescas.",
+        "es": "Plaza Founding Partner Abierta (piloto 250 €/mes) — Llegue a biólogos marinos, acuicultura y pesca.",
+        "fr": "Place Founding Partner Ouverte (pilote 250 €/mois) — Touchez biologistes marins, aquaculture et pêche."
+      },
+      "cta_label": {
+        "en": "Sponsor BlueData Studio",
+        "pt": "Patrocinar BlueData Studio",
+        "es": "Patrocinar BlueData Studio",
+        "fr": "Sponsoriser BlueData Studio"
+      },
+      "cta_url": "https://tysera.com/en/#contact",
+      "badge_color": "#f5a623",
+      "is_open_slot": true
+    },
+    "demo_ctd": {
+      "slug": "demo_ctd",
+      "name": "OceanSensor CTD Partner (Preview)",
+      "category": "CTD & Optical O₂ / pH Sensors",
+      "tagline": {
+        "en": "High-accuracy marine CTD, O₂ & biofouling-resistant sensors for coastal research and aquaculture.",
+        "pt": "Sensores marinhos CTD, O₂ e anti-biofouling de alta precisão para investigação costeira e aquacultura.",
+        "es": "Sensores marinos CTD, O₂ y anti-biofouling de alta precisión para investigación costera y acuicultura.",
+        "fr": "Capteurs marins CTD, O₂ et anti-biofouling haute précision pour la recherche côtière et l'aquaculture."
+      },
+      "cta_label": {
+        "en": "Explore Sensor Line →",
+        "pt": "Ver Gama de Sensores →",
+        "es": "Ver Gama de Sensores →",
+        "fr": "Découvrir la Gamme →"
+      },
+      "cta_url": "https://tysera.com/en/",
+      "badge_color": "#38e8ff",
+      "is_open_slot": false
+    },
+    "demo_telemetry": {
+      "slug": "demo_telemetry",
+      "name": "Acoustic Biotelemetry Partner (Preview)",
+      "category": "Fisheries & Biotelemetry",
+      "tagline": {
+        "en": "Wireless acoustic telemetry and marine tracking tags for fisheries science & pelagic conservation.",
+        "pt": "Telemetria acústica sem fios e marcas de seguimento marinho para investigação pesqueira e pelágica.",
+        "es": "Telemetría acústica inalámbrica y marcaje marino para investigación pesquera y conservación.",
+        "fr": "Télémétrie acoustique sans fil et balises marines pour la recherche halieutique et pélagique."
+      },
+      "cta_label": {
+        "en": "Explore Telemetry →",
+        "pt": "Ver Telemetria →",
+        "es": "Ver Telemetría →",
+        "fr": "Voir Télémétrie →"
+      },
+      "cta_url": "https://tysera.com/en/",
+      "badge_color": "#14b8a6",
+      "is_open_slot": false
+    },
+    "demo_aquaculture": {
+      "slug": "demo_aquaculture",
+      "name": "AquaWatch Oxygen Partner (Preview)",
+      "category": "Offshore Aquaculture Monitoring",
+      "tagline": {
+        "en": "Real-time dissolved oxygen, thermal stress & cage mooring telemetry built for offshore aquaculture.",
+        "pt": "Monitorização em tempo real de oxigénio dissolvido, stress térmico e amarrações em jaulas offshore.",
+        "es": "Monitoreo en tiempo real de oxígeno disuelto, estrés térmico y fondeos para acuicultura offshore.",
+        "fr": "Suivi en temps réel de l'oxygène dissous, stress thermique et mouillages en aquaculture offshore."
+      },
+      "cta_label": {
+        "en": "Explore Aquaculture Tech →",
+        "pt": "Ver Soluções Aquacultura →",
+        "es": "Ver Soluciones Acuicultura →",
+        "fr": "Découvrir AquaTech →"
+      },
+      "cta_url": "https://tysera.com/en/",
+      "badge_color": "#14b8a6",
+      "is_open_slot": false
+    },
+    "demo_adcp": {
+      "slug": "demo_adcp",
+      "name": "CurrentProfiler ADCP Partner (Preview)",
+      "category": "ADCP Current & Wave Profilers",
+      "tagline": {
+        "en": "Precision acoustic Doppler current profilers and wave buoys engineered for coastal & offshore operations.",
+        "pt": "Perfiladores acústicos de correntes (ADCP) e boias de ondulação de alta precisão para operações costeiras.",
+        "es": "Perfiladores acústicos de corrientes (ADCP) y boyas de oleaje para operaciones costeras y offshore.",
+        "fr": "Profileurs acoustiques de courants (ADCP) et bouées houlographes pour opérations côtières et offshore."
+      },
+      "cta_label": {
+        "en": "Explore ADCP Systems →",
+        "pt": "Ver Sistemas ADCP →",
+        "es": "Ver Sistemas ADCP →",
+        "fr": "Découvrir ADCP →"
+      },
+      "cta_url": "https://tysera.com/en/",
+      "badge_color": "#38e8ff",
+      "is_open_slot": false
+    }
+  }
+}
